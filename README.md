@@ -1,70 +1,104 @@
-# Getting Started with Create React App
+# Live Code Editor
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A professional live code editor with Monaco Editor, real-time preview, screenshot capture, and AI-powered code generation.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Monaco Editor Integration**: Professional code editing experience
+- **Live Preview**: Real-time preview of HTML, CSS, and JavaScript
+- **Screenshot Capture**: Automated screenshot capture using Playwright
+- **AI-Powered Code Generation**: OpenAI integration for intelligent code suggestions
+- **Modern UI**: Beautiful, responsive design with dark theme
 
-### `npm start`
+## AI Integration Setup
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+To use the AI features, you need to set up your OpenAI API key:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
+2. Copy the `.env.example` file to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+3. Edit the `.env` file and replace `your_openai_api_key_here` with your actual API key:
+   ```
+   OPENAI_API_KEY=sk-your-actual-api-key-here
+   ```
 
-### `npm test`
+The application uses GPT-4o for intelligent code analysis and generation.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Usage
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Start both the React app and the Express server:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run dev
+```
 
-### `npm run eject`
+This will start:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- React app on http://localhost:3000
+- Express server on http://localhost:3001
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## AI Features
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Code Analysis
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Analyze your current code with natural language prompts
+- Get detailed feedback on UI/UX issues
+- Identify potential improvements
 
-## Learn More
+### Code Generation
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Generate improved code based on your prompts
+- Apply changes directly to your editor
+- Iterative improvement workflow
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Example Prompts
 
-### Code Splitting
+- "Make the button more modern with better hover effects"
+- "Fix the spacing between elements"
+- "Add a dark mode toggle"
+- "Improve the color scheme"
+- "Make the layout more responsive"
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## API Endpoints
 
-### Analyzing the Bundle Size
+- `POST /api/screenshot` - Capture screenshots
+- `GET /api/screenshots` - List captured screenshots
+- `POST /api/ai/analyze` - Analyze code with AI
+- `POST /api/ai/generate` - Generate improved code
+- `GET /api/health` - Health check
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Tech Stack
 
-### Making a Progressive Web App
+- **Frontend**: React, Monaco Editor
+- **Backend**: Express.js, Playwright
+- **AI**: OpenAI GPT-4
+- **Styling**: CSS3 with modern gradients and animations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Development
 
-### Advanced Configuration
+```bash
+# Start React development server
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# Start Express server
+npm run server
 
-### Deployment
+# Start both servers
+npm run dev
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Screenshots
 
-### `npm run build` fails to minify
+Screenshots are automatically saved to the `screenshots/` directory with timestamps.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## License
+
+MIT
