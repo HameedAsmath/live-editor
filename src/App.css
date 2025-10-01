@@ -369,6 +369,97 @@ body {
   line-height: 1.4;
 }
 
+/* Test Plan Display */
+.test-plan {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.test-plan strong {
+  color: #60a5fa;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.test-plan ul {
+  margin: 5px 0 0 20px;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.test-plan li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+  font-family: "Courier New", monospace;
+}
+
+/* Step Results Display */
+.step-results {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.step-results strong {
+  color: #c4b5fd;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.step-results ul {
+  margin: 5px 0 0 0;
+  list-style: none;
+  color: #e0e7ff;
+  font-size: 12px;
+}
+
+.step-results li {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+}
+
+.step-results li.success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid #10b981;
+}
+
+.step-results li.failed {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 3px solid #ef4444;
+}
+
+.step-results .error-msg {
+  color: #fca5a5;
+  font-size: 11px;
+  margin-top: 4px;
+  padding-left: 20px;
+  font-style: italic;
+}
+
+.step-results .evidence {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+  padding: 6px;
+  margin-top: 6px;
+  font-size: 10px;
+  font-family: "Courier New", monospace;
+  color: #cbd5e1;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
 /* Toast Notifications */
 .toast-notification {
   position: fixed;

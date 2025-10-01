@@ -518,7 +518,17 @@ Return complete updated HTML, CSS, and JavaScript files with your improvements a
       const result = await response.json();
 
       if (result.success) {
-        setVerificationResult(result.verification);
+        // Store enhanced verification result with test plan and step results
+        const enhancedVerificationResult = {
+          ...result.verification,
+          testPlan: result.testPlan,
+          results: result.results,
+          screenshots: result.screenshots,
+          consoleLogs: result.consoleLogs,
+          verificationSummary: result.verificationSummary,
+        };
+
+        setVerificationResult(enhancedVerificationResult);
         setVerificationStatus("Verification Complete");
 
         // Check if this is a parsing failure vs actual verification failure
@@ -846,6 +856,57 @@ Return complete updated HTML, CSS, and JavaScript files with your improvements a
                     <div className="verification-text">
                       {verificationResult.verification}
                     </div>
+
+                    {/* Test Plan Display */}
+                    {verificationResult.testPlan && (
+                      <div className="test-plan">
+                        <strong>📋 Test Plan:</strong>
+                        <ul>
+                          {verificationResult.testPlan.steps?.map(
+                            (step, index) => (
+                              <li key={index}>
+                                {index + 1}. {step.action} on "{step.selector}"
+                                → expect "{step.expected}"
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Step Results Display */}
+                    {verificationResult.results &&
+                      verificationResult.results.length > 0 && (
+                        <div className="step-results">
+                          <strong>🔧 Execution Results:</strong>
+                          <ul>
+                            {verificationResult.results.map((result, index) => (
+                              <li
+                                key={index}
+                                className={
+                                  result.success ? "success" : "failed"
+                                }
+                              >
+                                {result.success ? "✅" : "❌"} Step {index + 1}:{" "}
+                                {result.step.action} on {result.step.selector}
+                                {!result.success && result.error && (
+                                  <div className="error-msg">
+                                    → {result.error}
+                                  </div>
+                                )}
+                                {result.evidence &&
+                                  Object.keys(result.evidence).length > 0 && (
+                                    <div className="evidence">
+                                      Evidence:{" "}
+                                      {JSON.stringify(result.evidence, null, 2)}
+                                    </div>
+                                  )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
                     {verificationResult.issues &&
                       verificationResult.issues.length > 0 && (
                         <div className="issues">
